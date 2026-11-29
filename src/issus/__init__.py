@@ -77,13 +77,12 @@ def main():
 
         for i in range(e_phnum):
             start = e_phoff + (i * e_phentsize)
-
             (
                 p_type,
                 p_flags,
                 p_offset,
-                p_vaddar,
-                p_paddar,
+                p_vaddr,
+                p_paddr,
                 p_filesz,
                 p_memsz,
                 p_align,
@@ -93,8 +92,8 @@ def main():
                 f"p_type:{p_type}\n"
                 f"p_flags:{p_flags}\n"
                 f"p_offset:{p_offset}\n"
-                f"p_vaddar:{p_vaddar}\n"
-                f"p_paddar:{p_paddar}\n"
+                f"p_vaddr:{p_vaddr}\n"
+                f"p_paddr:{p_paddr}\n"
                 f"p_filesz:{p_filesz}\n"
                 f"p_memsz:{p_memsz}\n"
                 f"p_align:{p_align}\n"
