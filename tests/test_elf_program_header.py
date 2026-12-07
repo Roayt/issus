@@ -14,7 +14,7 @@ def test_entry_at_start_8_returns_8_values():
     assert result == (0x6474E551, 0x04030201, 3, 4, 5, 6, 7, 8)
 
 
-def test_55_bytes_raises_out_of_bound():
+def test_55_bytes_raises_out_of_bounds():
     data = bytes.fromhex(
         "51 e5 74 64 01 02 03 04 03 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00 05 00 00 00 00 00 00 00 06 00 00 00 00 00 00 00 07 00 00 00 00 00 00 00 08 00 00 00 00 00 00"
     )

@@ -4,7 +4,7 @@ from issus.elf_parser_error import InvalidFileHeader
 from issus.strict_header import strict_header_validation
 
 
-def test_120_bytes_return_20_values():
+def test_120_bytes_returns_20_values():
     data = bytes.fromhex(
         "7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 00 00 f7 00 01 00 00 00 00 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 40 00 38 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
     )
