@@ -42,7 +42,7 @@ def test_wrong_magic_raises_invalid_file_header():
         strict_header_validation(data)
 
 
-def test_not_a_e_phnum():
+def test_zero_e_phnum_raises_invalid_file_header():
     data = bytes.fromhex(
         "7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 00 00 f7 00 01 00 00 00 00 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 40 00 38 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
     )
@@ -50,7 +50,7 @@ def test_not_a_e_phnum():
         strict_header_validation(data)
 
 
-def test_false_length():
+def test_119_bytes_raises_invalid_file_header():
     data = bytes.fromhex(
         "7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 00 00 f7 00 01 00 00 00 00 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 40 00 38 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 "
     )
@@ -58,7 +58,7 @@ def test_false_length():
         strict_header_validation(data)
 
 
-def test_wrong_machine():
+def test_wrong_machine_raises_invalid_file_header():
     data = bytes.fromhex(
         "7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 40 00 38 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
     )
