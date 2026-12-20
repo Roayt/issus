@@ -2,6 +2,7 @@ from issus.byte_reader import read_little_endian
 from issus.elf_error import ElfError
 from issus.elf_parser_error import ElfParserError, to_elf_error
 from issus.strict_header import strict_header_validation
+from issus.strict_program_header import strict_program_header_validation
 
 
 def load(elf_bytes, feature_numbers, deploy_check):
@@ -16,6 +17,7 @@ def load(elf_bytes, feature_numbers, deploy_check):
     try:
         if e_flags == 3:
             strict_header_validation(elf_bytes)
+            strict_program_header_validation(elf_bytes)
 
     except ElfParserError as error:
         code = to_elf_error(error)
