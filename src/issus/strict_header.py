@@ -26,8 +26,6 @@ def strict_header_validation(elf_bytes):
         e_shstrndx,
     ) = parse_elf_value(elf_bytes)
 
-    
-
     if ei_mag != bytes.fromhex("7f 45 4c 46"):
         raise InvalidFileHeader
 
@@ -47,9 +45,6 @@ def strict_header_validation(elf_bytes):
         raise InvalidFileHeader
 
     if ei_pad != bytes.fromhex("00 00 00 00 00 00 00"):
-        raise InvalidFileHeader
-
-    if e_entry % 8 !=0:
         raise InvalidFileHeader
 
     if e_machine != 247:

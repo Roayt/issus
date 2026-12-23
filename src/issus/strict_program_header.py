@@ -20,7 +20,7 @@ def strict_program_header_validation(elf_bytes):
         _e_type,
         _e_machine,
         _e_version,
-        _e_entry,
+        e_entry,
         e_phoff,
         _e_shoff,
         _e_flags,
@@ -101,5 +101,14 @@ def strict_program_header_validation(elf_bytes):
 
         if p_memsz >= 4294967296:
             raise InvalidProgramHeader
+
+    if e_entry + 7 >= p_vaddr + p_memsz:
+        raise InvalidFileHeader
+
+    if e_entry % 8 != 0:
+        raise InvalidFileHeader
+
+    if p_vaddr > e_entry + 7:
+        raise InvalidFileHeader
 
     return (p_type, p_flags, p_offset, p_vaddr, p_paddr, p_filesz, p_memsz, p_align)
