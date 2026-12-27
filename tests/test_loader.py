@@ -1,5 +1,3 @@
-import pytest
-
 from issus.loader import load
 
 
@@ -47,12 +45,13 @@ def test_0x01000000_trap_return_22():
     assert result == (22, 0, 0, 0, 0, 0)
 
 
-def test_version_3_not_implemented():
+def test_version_3_invalid_header_returns_errors():
     features = set()
     deploy_check = False
     data = bytes.fromhex(
         "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
     )
 
-    with pytest.raises(NotImplementedError):
-        load(data, features, deploy_check)
+    result = load(data, features, deploy_check)
+
+    assert result == (1, 0, 0, 0, 0, 0)
