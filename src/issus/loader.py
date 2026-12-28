@@ -26,7 +26,7 @@ def load(elf_bytes, feature_numbers, deploy_check):
         code = to_elf_error(error)
         return code, 0, 0, 0, 0, 0
 
-    if e_flags <= 3:
+    if e_flags < 3:
         raise NotImplementedError
     else:
         return ElfError.UnsupportedSBPFVersion, 0, 0, 0, 0, 0
