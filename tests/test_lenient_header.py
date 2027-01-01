@@ -1,6 +1,6 @@
 import pytest
 
-from issus.elf_parser_error import InvalidFileHeader
+from issus.elf_parser_error import InvalidFileHeader, OutOfBounds
 from issus.lenient_header import lenient_header_validation
 
 
@@ -94,4 +94,11 @@ def test_e_shstrndx_greater_than_equals_to_e_shnum_raise_Invalid_File_Header():
             "7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 03 00 f7 00 01 00 00 00 78 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 b8 00 00 00 00 00 00 00 00 00 00 00 40 00 38 00 01 00 40 00 03 00 03 00 01 00 00 00 05 00 00 00 78 00 00 00 00 00 00 00 78 00 00 00 00 00 00 00 78 00 00 00 00 00 00 00 28 00 00 00 00 00 00 00 28 00 00 00 00 00 00 00 00 10 00 00 00 00 00 00 18 00 00 00 14 ae 0a 00 00 00 00 00 00 00 00 00 17 00 00 00 01 00 00 00 55 00 fe ff 00 00 00 00 95 00 00 00 00 00 00 00 00 2e 74 65 78 74 00 2e 73 68 73 74 72 74 61 62 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 01 00 00 00 06 00 00 00 00 00 00 00 78 00 00 00 00 00 00 00 78 00 00 00 00 00 00 00 28 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 07 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 a0 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
         )
     with pytest.raises(InvalidFileHeader):
+        lenient_header_validation(data)
+
+def test_invalid_header_of_63_bytes_raise_out_of_found_error():
+    data = bytes.fromhex(
+            "7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 03 00 f7 00 01 00 00 00 78 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 b8 00 00 00 00 00 00 00 00 00 00 00 40 00 38 00 01 00 40 00 03 00 02"
+        )
+    with pytest.raises(OutOfBounds):
         lenient_header_validation(data)
