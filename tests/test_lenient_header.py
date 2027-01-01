@@ -96,7 +96,7 @@ def test_e_shstrndx_greater_than_equals_to_e_shnum_raise_Invalid_File_Header():
     with pytest.raises(InvalidFileHeader):
         lenient_header_validation(data)
 
-def test_invalid_header_of_63_bytes_raise_out_of_found_error():
+def test_invalid_header_of_63_bytes_raise_out_of_bounds_error():
     data = bytes.fromhex(
             "7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 03 00 f7 00 01 00 00 00 78 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 b8 00 00 00 00 00 00 00 00 00 00 00 40 00 38 00 01 00 40 00 03 00 02"
         )
